@@ -172,10 +172,6 @@ public class HyperPreference extends BasePreferenceController implements View.On
         } else {
             maintainer.setCompoundDrawablesRelative(null, null, null, null);
         }
-        final int initial = maintainerName.codePointAt(0);
-        ((TextView) holder.findViewById(R.id.maintainer_avatar)).setText(
-                Character.isLetterOrDigit(initial)
-                        ? new String(Character.toChars(Character.toUpperCase(initial))) : "M");
         final TextView androidVersion = holder.findViewById(R.id.android_version);
         androidVersion.setText(Build.VERSION.RELEASE_OR_CODENAME);
         androidVersion.setContentDescription(
