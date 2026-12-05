@@ -19,7 +19,6 @@ import android.app.WallpaperManager
 import android.content.Context
 import android.graphics.drawable.Drawable
 import android.os.Bundle
-import android.os.SystemProperties
 import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
@@ -107,10 +106,8 @@ class BlurSettings : Fragment() {
         val context = LocalContext.current
         val cr = context.contentResolver
 
-        val blurEnabledByDefault = SystemProperties.getBoolean("ro.custom.blur.enable", false)
-
         var blursEnabled by remember {
-            mutableStateOf(Settings.Global.getInt(cr, Settings.Global.DISABLE_WINDOW_BLURS, if (blurEnabledByDefault) 0 else 1) == 0)
+            mutableStateOf(Settings.Global.getInt(cr, Settings.Global.DISABLE_WINDOW_BLURS, 1) == 0)
         }
 
         var blurRadiusPct by remember {
@@ -118,10 +115,10 @@ class BlurSettings : Fragment() {
                 Settings.Secure.getFloat(
                     cr,
                     KEY_SYSTEM_BLUR_RADIUS_PCT,
-                    MAX_BLUR_RADIUS_PCT,
+                    DEFAULT_BLUR_RADIUS_PCT,
                 ).takeIf { it.isFinite() }
                     ?.coerceIn(MIN_BLUR_RADIUS_PCT, MAX_BLUR_RADIUS_PCT)
-                    ?: MAX_BLUR_RADIUS_PCT
+                    ?: DEFAULT_BLUR_RADIUS_PCT
             )
         }
 
@@ -458,6 +455,7 @@ class BlurSettings : Fragment() {
 
     companion object {
         private const val KEY_SYSTEM_BLUR_RADIUS_PCT = "system_blur_radius_pct"
+        private const val DEFAULT_BLUR_RADIUS_PCT = 25f
         private const val MIN_BLUR_RADIUS_PCT = 0f
         private const val MAX_BLUR_RADIUS_PCT = 100f
         private const val BLUR_RADIUS_PCT_STEPS = 99
